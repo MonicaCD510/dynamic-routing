@@ -1,10 +1,20 @@
+import { Link } from "react-router-dom";
+import { posts } from "../data/posts";
+
 function Home() {
   return (
-    <div>
-      <h1>Welcome to the Blog</h1>
-      <p>This lab uses React Router for dynamic blog pages.</p>
-    </div>
-  );
+  <div>
+    <h1>Blog Posts</h1>
+
+    {posts.map((post) => (
+      <div key={post.id}>
+        <Link to={`/blog/${post.slug}`}>
+          <h2>{post.title}</h2>
+        </Link>
+      </div>
+    ))}
+  </div>
+);
 }
 
 export default Home;
