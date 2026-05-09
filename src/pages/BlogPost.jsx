@@ -1,5 +1,9 @@
+import { useParams } from "react-router-dom";
+
 function BlogPost() {
-  return <h1>Blog Post Page</h1>;
+  const { slug } = useParams();
+
+  return <h1>Blog Post: {slug}</h1>;
 }
 
 export default BlogPost;
